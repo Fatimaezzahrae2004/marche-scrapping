@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appels d'Offres Scrappés</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1a426c;
+            text-align: center;
+        }
+        .tender-list {
+            list-style: none;
+            padding: 0;
+        }
+        .tender-item {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+        .tender-item h2 {
+            margin-top: 0;
+            color: #0056b3;
+            font-size: 1.2rem;
+        }
+        .tender-item p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        .tender-item p strong {
+            color: #555;
+        }
+        .no-data {
+            text-align: center;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Appels d'Offres Scrappés</h1>
+        {% if tenders %}
+            <ul class="tender-list">
+            {% for tender in tenders %}
+                <li class="tender-item">
+                    <h2>{{ tender.title }}</h2>
+                    <p><strong>Référence:</strong> {{ tender.reference if tender.reference else 'N/A' }}</p>
+                    <p><strong>Acheteur public:</strong> {{ tender.acheteur if tender.acheteur else 'N/A' }}</p>
+                    <p><strong>Date limite:</strong> {{ tender.deadline_date.strftime('%d/%m/%Y %H:%M') }}</p>
+                    <p><strong>Secteur:</strong> {{ tender.sector if tender.sector else 'N/A' }}</p>
+                    {% if tender.source_url %}
+                        <p><strong>URL:</strong> <a href="{{ tender.source_url }}" target="_blank">Lien vers le marché</a></p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p class="no-data">Aucun appel d'offre n'a été trouvé.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
